@@ -5,7 +5,7 @@
 Summary: Core X11 protocol client library
 Name: libX11
 Version: 1.6.8
-Release: 4%{?gitdate:.%{gitdate}git%{gitversion}}%{?dist}
+Release: 5%{?gitdate:.%{gitdate}git%{gitversion}}%{?dist}
 License: MIT
 Group: System Environment/Libraries
 URL: http://www.x.org
@@ -24,6 +24,7 @@ Patch4: 0001-Fix-poll_for_response-race-condition.patch
 
 # CVE-2020-14363
 Patch5: 0001-Fix-an-integer-overflow-in-init_om.patch
+Patch6: CVE-2021-31535.patch
 
 BuildRequires: xorg-x11-util-macros >= 1.11
 BuildRequires: pkgconfig(xproto) >= 7.0.15
@@ -68,6 +69,7 @@ libX11/libxcb interoperability library
 %patch3 -p1 -b .copycolormapandfree
 %patch4 -p1 -b .race
 %patch5 -p1 -b .fix-an-integer-overflow-in-init_om
+%patch6 -p1 -b .cve-2021-31535
 
 %build
 autoreconf -v --install --force
@@ -132,6 +134,9 @@ make %{?_smp_mflags} check
 %{_mandir}/man5/*.5*
 
 %changelog
+* Thu Aug 12 2021 Adam Jackson <ajax@redhat.com> - 1.6.8-5
+- Fix CVE-2021-31535 (#1962439)
+
 * Tue Nov  3 2020 Michel Dänzer <mdaenzer@redhat.com> - 1.6.8-4
 - Fix CVE-2020-14363 (#1873923)
 
