@@ -5,7 +5,7 @@
 Summary: Core X11 protocol client library
 Name: libX11
 Version: 1.6.7
-Release: 3%{?gitdate:.%{gitdate}git%{gitversion}}%{?dist}
+Release: 4%{?gitdate:.%{gitdate}git%{gitversion}}%{?dist}
 License: MIT
 Group: System Environment/Libraries
 URL: http://www.x.org
@@ -24,6 +24,7 @@ Patch4: 0002-_XDefaultIOError-Do-better-at-detecting-explicit-shu.patch
 
 # CVE-2020-14363
 Patch5: 0001-Fix-an-integer-overflow-in-init_om.patch
+Patch6: CVE-2021-31535.patch
 
 BuildRequires: xorg-x11-util-macros >= 1.11
 BuildRequires: pkgconfig(xproto) >= 7.0.15
@@ -60,6 +61,7 @@ X.Org X11 libX11 development package
 %patch3 -p1 -b .reformat
 %patch4 -p1 -b .shutdown
 %patch5 -p1 -b .fix-an-integer-overflow-in-init_om
+%patch6 -p1 -b .cve-2021-31535
 
 %build
 autoreconf -v --install --force
@@ -119,6 +121,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_mandir}/man5/*.5*
 
 %changelog
+* Tue Aug 17 2021 Adam Jackson <ajax@redhat.com> - 1.6.7-4
+- Fix CVE-2021-31535 (#1962438)
+
 * Thu Oct 29 2020 Michel Dänzer <mdaenzer@redhat.com> - 1.6.7-3
 - Fix CVE-2020-14363 (#1873922)
 
